@@ -1,5 +1,5 @@
 /* PoiWallet service worker: offline-first app shell. Bump VERSION on every release. */
-const VERSION = "poiwallet-1.5.0";
+const VERSION = "poiwallet-1.5.1";
 const SHELL = [
   "./", "index.html", "app.css", "app.js", "i18n.js", "apps.js", "mascot.js", "config.js", "manifest.webmanifest", "vendor/supabase.min.js",
   "vendor/bwip-js.min.js", "vendor/zxing.min.js",
@@ -16,6 +16,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   // /hogen/ is a separate app with its own service worker; never cache it as PoiWallet's page.
   if (new URL(req.url).pathname.startsWith("/hogen/")) return;
+  // /dice/ (ころころダイス) is a separate page too.
+  if (new URL(req.url).pathname.startsWith("/dice/")) return;
   if (req.mode === "navigate") {
     // Network first for the page so updates arrive; fall back to cache offline.
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return r; })
