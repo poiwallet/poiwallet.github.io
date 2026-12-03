@@ -6,5 +6,7 @@ window.POIWALLET_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: "",
   // Ko-fi support page. Leave empty to hide the "Support" section in Settings.
-  kofiUrl: "https://ko-fi.com/cubelabtimerdepper"
+  kofiUrl: "https://ko-fi.com/cubelabtimerdepper",
+  // Google AdSense publisher ID (e.g. "ca-pub-1234567890123456"). Leave empty for no ads.
+  adsenseClient: ""
 };

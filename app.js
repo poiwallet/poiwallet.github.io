@@ -654,6 +654,20 @@
     const kofi = /^https:\/\/ko-fi\.com\/[\w-]+$/.test(CFG.kofiUrl || "") ? CFG.kofiUrl : "";
     $("supportSec").hidden = !kofi; if (kofi) $("supportLink").href = kofi;
   }
+  { // Google AdSense: one ad under the card list, only when config.js has adsenseClient
+    const client = /^ca-pub-\d+$/.test(CFG.adsenseClient || "") ? CFG.adsenseClient : "";
+    if (client) {
+      $("privacyBody").dataset.t = "privacyBodyAds"; $("privacyCloud").dataset.t = "privacyCloudAds";
+      const s = document.createElement("script"); s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + client;
+      document.head.appendChild(s);
+      const ins = document.createElement("ins");
+      ins.className = "adsbygoogle"; ins.style.display = "block";
+      ins.dataset.adClient = client; ins.dataset.adFormat = "auto"; ins.dataset.fullWidthResponsive = "true";
+      $("adSlot").appendChild(ins); $("adSlot").hidden = false;
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
   const cloud = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
   let sb = null, session = null, authMode = "signin", syncTimer = null, syncing = false, lastSyncOk = true;
   // Family sharing: when the person is in a family, the family's wallet replaces their own in sync.
