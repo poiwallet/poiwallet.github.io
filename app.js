@@ -1,7 +1,7 @@
 /* PoiWallet 1.2.0 — all data stays in this browser (localStorage). */
 (() => {
   "use strict";
-  const VERSION = "1.5.0";
+  const VERSION = "1.5.1";
   const KEY = "poiwallet.v1";
   const $ = id => document.getElementById(id);
 
@@ -650,6 +650,10 @@
 
   // ---------- Accounts (Supabase), cloud sync ----------
   const CFG = window.POIWALLET_CONFIG || {};
+  { // Ko-fi support section in Settings (hidden when config.js has no kofiUrl)
+    const kofi = /^https:\/\/ko-fi\.com\/[\w-]+$/.test(CFG.kofiUrl || "") ? CFG.kofiUrl : "";
+    $("supportSec").hidden = !kofi; if (kofi) $("supportLink").href = kofi;
+  }
   const cloud = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
   let sb = null, session = null, authMode = "signin", syncTimer = null, syncing = false, lastSyncOk = true;
   // Family sharing: when the person is in a family, the family's wallet replaces their own in sync.
