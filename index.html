@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PoiWallet</title>
-<meta name="description" content="All your point and loyalty cards in one place. Works offline, no account, no tracking.">
+<meta name="description" content="All your point and loyalty cards in one place. Works offline, no account needed.">
 <meta name="theme-color" content="#e8604c">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <link rel="stylesheet" href="app.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5120940335885197" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
@@ -62,6 +63,9 @@
   <div class="chips" id="chips" role="tablist"></div>
 
   <main class="list" id="list" aria-live="polite"></main>
+  <!-- Ad: only below the card list. Never inside the register screen, scanner or dialogs. -->
+  <div class="adslot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5120940335885197" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></div>
   <p class="foot" data-t="shortcuts"></p>
 </div>
 
@@ -269,7 +273,7 @@
       <p class="muted" data-t="termsBody"></p>
     </section>
     <div class="actions"><span class="spacer"></span><button class="btn primary" id="setClose" type="button" data-t="close"></button></div>
-    <p class="ver">PoiWallet 1.5.0</p>
+    <p class="ver">PoiWallet 1.5.1</p>
   </div>
 </div>
 

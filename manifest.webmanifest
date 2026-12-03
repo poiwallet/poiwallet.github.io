@@ -2,7 +2,7 @@
   "id": "./",
   "name": "PoiWallet – point cards in one place",
   "short_name": "PoiWallet",
-  "description": "All your point and loyalty cards in one place. Works offline. No account, no tracking.",
+  "description": "All your point and loyalty cards in one place. Works offline. No account needed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
