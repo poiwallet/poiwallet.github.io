@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PoiWallet</title>
-<meta name="description" content="All your point and loyalty cards in one place. Works offline, no account, no tracking.">
+<meta name="description" content="All your point and loyalty cards in one place. Works offline, no account needed.">
 <meta name="theme-color" content="#e8604c">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -62,6 +62,7 @@
   <div class="chips" id="chips" role="tablist"></div>
 
   <main class="list" id="list" aria-live="polite"></main>
+  <aside class="adslot" id="adSlot" hidden><div class="adlabel" data-t="adLabel"></div></aside>
   <p class="foot" data-t="shortcuts"></p>
 </div>
 
@@ -259,9 +260,14 @@
       <button class="btn primary" id="installBtn" type="button" data-t="install"></button>
       <p class="muted" id="installIos" data-t="installIos" hidden></p>
     </section>
+    <section id="supportSec" hidden>
+      <h3 data-t="supportTitle"></h3>
+      <p class="muted" data-t="supportBody"></p>
+      <a class="btn primary" id="supportLink" target="_blank" rel="noopener" data-t="supportBtn"></a>
+    </section>
     <section>
       <h3 data-t="privacyTitle"></h3>
-      <p class="muted" data-t="privacyBody"></p>
+      <p class="muted" id="privacyBody" data-t="privacyBody"></p>
       <p class="muted" id="privacyCloud" data-t="privacyCloud" hidden></p>
     </section>
     <section>
@@ -269,7 +275,7 @@
       <p class="muted" data-t="termsBody"></p>
     </section>
     <div class="actions"><span class="spacer"></span><button class="btn primary" id="setClose" type="button" data-t="close"></button></div>
-    <p class="ver">PoiWallet 1.5.0</p>
+    <p class="ver">PoiWallet 1.5.1</p>
   </div>
 </div>
 

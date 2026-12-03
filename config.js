@@ -4,5 +4,9 @@
    row-level security in supabase/schema.sql keeps each user's data private. */
 window.POIWALLET_CONFIG = {
   supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseAnonKey: "",
+  // Ko-fi support page. Leave empty to hide the "Support" section in Settings.
+  kofiUrl: "https://ko-fi.com/cubelabtimerdepper",
+  // Google AdSense publisher ID (e.g. "ca-pub-1234567890123456"). Leave empty for no ads.
+  adsenseClient: ""
 };
