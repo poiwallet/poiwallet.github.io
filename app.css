@@ -244,3 +244,7 @@ label.btn { flex-direction: row; color: var(--ink); font-size: 14px; font-weight
   .hello .poi-s .poi { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
   @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) rotate(-2deg) } }
 }
+
+/* Ads: one slot below the card list; hidden when Google has no ad or the device is offline */
+.adslot { margin: 20px 0 8px; min-height: 0; }
+.adslot ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }

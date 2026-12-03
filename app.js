@@ -1,7 +1,7 @@
 /* PoiWallet 1.2.0 — all data stays in this browser (localStorage). */
 (() => {
   "use strict";
-  const VERSION = "1.5.0";
+  const VERSION = "1.5.1";
   const KEY = "poiwallet.v1";
   const $ = id => document.getElementById(id);
 
